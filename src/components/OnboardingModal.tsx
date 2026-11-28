@@ -346,6 +346,7 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({ isOpen, onComp
           <button
             onClick={goPrev}
             disabled={isFirst}
+            aria-label="Précédent"
             className={`flex items-center gap-1.5 px-3 sm:px-4 py-2.5 rounded-xl font-semibold text-sm transition-all cursor-pointer ${
               isFirst
                 ? 'bg-slate-900 text-slate-600 cursor-not-allowed'

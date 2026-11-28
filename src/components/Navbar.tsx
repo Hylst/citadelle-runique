@@ -145,6 +145,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           {!isWaveActive ? (
             <button
               onClick={() => { soundEngine.playClick(); onStartNextWave(); }}
+              aria-label={`Lancer l'onde ${currentWaveNumber}`}
               className="relative px-2.5 py-2 sm:px-4 sm:py-2.5 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-black rounded-xl shadow-[0_0_15px_rgba(245,158,11,0.4)] transition-all flex items-center gap-1.5 active:scale-95 cursor-pointer"
             >
               <div className="w-2 h-2 rounded-full bg-amber-100 animate-ping absolute -top-0.5 -right-0.5" />
@@ -160,7 +161,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
           {/* Speed controls (desktop) */}
           <div className="hidden md:flex items-center bg-slate-950 border border-slate-800 rounded-xl p-0.5 gap-0.5">
-            <button onClick={() => { soundEngine.playClick(); onTogglePause(); }} className={`p-1.5 rounded-lg transition-all cursor-pointer ${isPaused ? 'bg-amber-500 text-slate-950' : 'text-slate-400 hover:text-slate-100 hover:bg-slate-800'}`} title={isPaused ? 'Reprendre' : 'Pause'}>
+            <button onClick={() => { soundEngine.playClick(); onTogglePause(); }} aria-label={isPaused ? 'Reprendre' : 'Mettre en pause'} className={`p-1.5 rounded-lg transition-all cursor-pointer ${isPaused ? 'bg-amber-500 text-slate-950' : 'text-slate-400 hover:text-slate-100 hover:bg-slate-800'}`} title={isPaused ? 'Reprendre' : 'Pause'}>
               <Pause className="w-4 h-4" />
             </button>
             {[1, 2, 4].map((spd) => (
@@ -171,18 +172,18 @@ export const Navbar: React.FC<NavbarProps> = ({
           </div>
 
           {/* Pause button (mobile only) */}
-          <button onClick={() => { soundEngine.playClick(); onTogglePause(); }} className={`md:hidden p-2 rounded-xl border transition-all cursor-pointer ${isPaused ? 'bg-amber-500 text-slate-950 border-amber-400' : 'bg-slate-950 border-slate-800 text-slate-300'}`} title={isPaused ? 'Reprendre' : 'Pause'}>
+          <button onClick={() => { soundEngine.playClick(); onTogglePause(); }} aria-label={isPaused ? 'Reprendre' : 'Mettre en pause'} className={`md:hidden p-2 rounded-xl border transition-all cursor-pointer ${isPaused ? 'bg-amber-500 text-slate-950 border-amber-400' : 'bg-slate-950 border-slate-800 text-slate-300'}`} title={isPaused ? 'Reprendre' : 'Pause'}>
             <Pause className="w-4 h-4" />
           </button>
 
           {/* Essential quick buttons */}
-          <button onClick={() => { soundEngine.playClick(); onOpenLevelSelect(); }} className="p-2 bg-slate-950 hover:bg-slate-800 border border-slate-800 text-purple-300 hover:text-white rounded-xl transition-all cursor-pointer" title="Sélection des Royaumes">
+          <button onClick={() => { soundEngine.playClick(); onOpenLevelSelect(); }} aria-label="Sélection des royaumes" className="p-2 bg-slate-950 hover:bg-slate-800 border border-slate-800 text-purple-300 hover:text-white rounded-xl transition-all cursor-pointer" title="Sélection des Royaumes">
             <Map className="w-4 h-4" />
           </button>
 
           {/* "More" dropdown menu for secondary controls */}
           <div className="relative">
-            <button onClick={() => { soundEngine.playClick(); setMoreMenu(v => !v); }} className={`p-2 bg-slate-950 hover:bg-slate-800 border border-slate-800 rounded-xl transition-all cursor-pointer ${moreMenu ? 'text-cyan-400 rotate-180' : 'text-slate-300'}`} title="Plus d'options">
+            <button onClick={() => { soundEngine.playClick(); setMoreMenu(v => !v); }} aria-label="Plus d'options" aria-expanded={moreMenu} className={`p-2 bg-slate-950 hover:bg-slate-800 border border-slate-800 rounded-xl transition-all cursor-pointer ${moreMenu ? 'text-cyan-400 rotate-180' : 'text-slate-300'}`} title="Plus d'options">
               <ChevronDown className="w-4 h-4 transition-transform" />
             </button>
 
