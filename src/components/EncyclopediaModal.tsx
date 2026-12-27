@@ -30,7 +30,7 @@ export const EncyclopediaModal: React.FC<EncyclopediaModalProps> = ({ isOpen, on
               <p className="text-xs text-slate-400 font-medium tracking-wide flex items-center gap-2">
                 <span>Encyclopédie Tactique et Bestiaire</span>
                 <span className="text-amber-400">•</span>
-                <span className="text-cyan-300">Créateur : <strong className="text-amber-400 font-bold">Hylst - Geoffroy</strong> avec l&apos;aide d&apos;une IA</span>
+                <span className="text-cyan-300">Créateur : <strong className="text-amber-400 font-bold">Hylst - Geoffroy</strong> avec l&apos;aide d&apos;une IA. Graphismes générés par IA.</span>
               </p>
             </div>
           </div>
@@ -257,7 +257,7 @@ export const EncyclopediaModal: React.FC<EncyclopediaModalProps> = ({ isOpen, on
         {/* Footer */}
         <div className="mt-6 pt-4 border-t border-slate-800 text-center text-xs text-slate-500 font-mono flex items-center justify-center gap-2">
           <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-          <span>Citadelle Runique • Créateur : Hylst - Geoffroy (avec l&apos;aide d&apos;une IA)</span>
+          <span>Citadelle Runique • Créateur : Hylst - Geoffroy (avec l&apos;aide d&apos;une IA) • Graphismes générés par IA</span>
         </div>
 
       </div>

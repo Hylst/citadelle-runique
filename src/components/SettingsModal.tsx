@@ -179,7 +179,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
         {/* Footer */}
         <div className="mt-5 pt-4 border-t border-slate-800 text-center text-xs text-slate-500 font-mono flex items-center justify-center gap-2 shrink-0">
           <VolumeX className="w-3.5 h-3.5 text-slate-600" />
-          <span>Citadelle Runique • Créateur : Hylst - Geoffroy (avec l'aide d'une IA)</span>
+          <span>Citadelle Runique • Créateur : Hylst - Geoffroy (avec l'aide d'une IA) • Graphismes générés par IA</span>
         </div>
 
       </div>

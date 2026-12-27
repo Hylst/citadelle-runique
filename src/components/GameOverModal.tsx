@@ -151,7 +151,7 @@ export const GameOverModal: React.FC<GameOverModalProps> = ({
 
         {/* Footer Credit */}
         <div className="pt-2 text-xs text-slate-500 font-mono">
-          Créateur de l&apos;application : <strong className="text-amber-400">Hylst - Geoffroy</strong> avec l&apos;aide d&apos;une IA
+          Créateur de l&apos;application : <strong className="text-amber-400">Hylst - Geoffroy</strong> avec l&apos;aide d&apos;une IA. Graphismes générés par IA.
         </div>
 
       </div>

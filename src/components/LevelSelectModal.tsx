@@ -255,6 +255,7 @@ export const LevelSelectModal: React.FC<LevelSelectModalProps> = ({
           <span>🎮 {levels.length} Royaumes • Débloqués via vos victoires</span>
           <span className="text-purple-400 hidden sm:inline">•</span>
           <span>Créateur : <strong className="text-amber-400 font-bold">Hylst - Geoffroy</strong> avec l&apos;aide d&apos;une IA</span>
+          <span className="text-amber-400/90">Graphismes générés par IA</span>
         </div>
       </div>
     </div>
