@@ -179,7 +179,7 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({ isOpen, onComp
       title: 'Sorts Divins',
       subtitle: 'Vos pouvoirs ultimes',
       icon: <Sparkles className="w-8 h-8" />,
-      accentColor: '#a855f7',
+      accentColor: '#c084fc',
       content: (
         <div className="flex flex-col gap-3 text-sm text-slate-200 leading-relaxed">
           <p>
@@ -191,7 +191,7 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({ isOpen, onComp
             <SpellLine kbd="2" icon={<Snowflake className="w-4 h-4 text-cyan-400" />} name="Blizzard Astral" desc="Fige instantanément tous les monstres présents pendant 4,5 secondes." />
             <SpellLine kbd="3" icon={<Sparkles className="w-4 h-4 text-purple-400" />} name="Renfort Divin" desc="Restaure 15 PV à la Citadelle et double la cadence de tir pendant 8s." />
           </div>
-          <div className="bg-purple-500/10 border border-purple-500/30 rounded-xl p-3 text-xs text-purple-200 flex items-start gap-2">
+          <div className="keyboard-only bg-purple-500/10 border border-purple-500/30 rounded-xl p-3 text-xs text-purple-200 flex items-start gap-2">
             <Target className="w-4 h-4 shrink-0 mt-0.5" />
             <span>
               <strong>Raccourcis clavier</strong> : appuyez sur <kbd className="bg-slate-800 px-1.5 py-0.5 rounded font-mono">1</kbd>, <kbd className="bg-slate-800 px-1.5 py-0.5 rounded font-mono">2</kbd> ou <kbd className="bg-slate-800 px-1.5 py-0.5 rounded font-mono">3</kbd> pour activer un sort.
@@ -204,7 +204,7 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({ isOpen, onComp
       title: 'Ondes & Royaumes',
       subtitle: 'Votre conquête commence',
       icon: <Map className="w-8 h-8" />,
-      accentColor: '#a855f7',
+      accentColor: '#c084fc',
       content: (
         <div className="flex flex-col gap-3 text-sm text-slate-200 leading-relaxed">
           <p>
@@ -265,6 +265,7 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({ isOpen, onComp
   return (
     <div className="fixed inset-0 z-[60] bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-2 sm:p-4 animate-fade-in select-none">
       <div
+        role="dialog" aria-modal="true" aria-labelledby="onboarding-title"
         className="relative w-full max-w-2xl max-h-[95vh] bg-slate-900 border-2 rounded-3xl shadow-[0_0_60px_rgba(0,0,0,0.95)] text-slate-100 flex flex-col overflow-hidden"
         style={{ borderColor: `${currentStep.accentColor}90` }}
       >
@@ -291,44 +292,52 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({ isOpen, onComp
             </div>
             <div className="min-w-0">
               <h2
-                className="font-['Cinzel'] font-black text-lg sm:text-2xl tracking-wider leading-tight truncate"
+                id="onboarding-title" className="font-['Cinzel'] font-black text-lg sm:text-2xl tracking-wider leading-tight break-words"
                 style={{ color: currentStep.accentColor }}
               >
                 {currentStep.title}
               </h2>
-              <p className="text-[11px] sm:text-xs text-slate-400 font-medium tracking-wide truncate">
+              <p className="text-[11px] sm:text-xs text-slate-400 font-medium tracking-wide break-words">
                 {currentStep.subtitle}
               </p>
             </div>
           </div>
           <button
+            type="button"
             onClick={handleSkip}
-            className="p-2 sm:p-2.5 bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white rounded-2xl transition-all cursor-pointer active:scale-95 shrink-0"
+            aria-label="Fermer le tutoriel"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-slate-800 text-slate-400 transition-all hover:bg-slate-700 hover:text-white cursor-pointer active:scale-95"
             title="Passer le tutoriel"
           >
-            <X className="w-5 h-5" />
+            <X className="w-5 h-5" aria-hidden="true" />
           </button>
         </div>
 
         {/* Step indicator dots */}
         <div className="px-4 sm:px-6 pt-4 shrink-0">
-          <div className="flex items-center gap-1.5 justify-center">
+          <div className="flex items-center justify-center">
             {steps.map((_, idx) => (
               <button
                 key={idx}
+                type="button"
                 onClick={() => {
                   soundEngine.playClick();
                   setStepIndex(idx);
                 }}
-                className={`h-1.5 rounded-full transition-all cursor-pointer ${
-                  idx === stepIndex
-                    ? 'w-8 bg-gradient-to-r from-amber-400 to-amber-500'
-                    : idx < stepIndex
-                    ? 'w-1.5 bg-amber-500/60'
-                    : 'w-1.5 bg-slate-700 hover:bg-slate-600'
-                }`}
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full cursor-pointer"
                 aria-label={`Étape ${idx + 1}`}
-              />
+                aria-current={idx === stepIndex ? 'step' : undefined}
+              >
+                <span
+                  className={`h-1.5 rounded-full transition-all ${
+                    idx === stepIndex
+                      ? 'w-8 bg-gradient-to-r from-amber-400 to-amber-500'
+                      : idx < stepIndex
+                      ? 'w-1.5 bg-amber-500/60'
+                      : 'w-1.5 bg-slate-700'
+                  }`}
+                />
+              </button>
             ))}
           </div>
           <div className="text-center text-[10px] text-slate-500 font-mono mt-2">
@@ -337,17 +346,18 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({ isOpen, onComp
         </div>
 
         {/* Step content (scrollable) */}
-        <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-4 sm:py-5 relative">
+        <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-4 sm:py-5 relative" tabIndex={0} role="region" aria-label={`Étape ${stepIndex + 1} : ${currentStep.title}`}>
           {currentStep.content}
         </div>
 
         {/* Footer Navigation */}
         <div className="shrink-0 flex items-center justify-between gap-2 px-4 sm:px-6 py-4 border-t border-slate-800 bg-slate-950/60">
           <button
+            type="button"
             onClick={goPrev}
             disabled={isFirst}
             aria-label="Précédent"
-            className={`flex items-center gap-1.5 px-3 sm:px-4 py-2.5 rounded-xl font-semibold text-sm transition-all cursor-pointer ${
+            className={`inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 px-3 sm:px-4 py-2.5 rounded-xl font-semibold text-sm transition-all cursor-pointer ${
               isFirst
                 ? 'bg-slate-900 text-slate-600 cursor-not-allowed'
                 : 'bg-slate-800 hover:bg-slate-700 text-slate-200 active:scale-95'
@@ -358,15 +368,17 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({ isOpen, onComp
           </button>
 
           <button
+            type="button"
             onClick={handleSkip}
-            className="text-[11px] sm:text-xs text-slate-500 hover:text-slate-300 font-medium transition-colors cursor-pointer"
+            className="inline-flex min-h-11 items-center justify-center px-2 text-[11px] sm:text-xs text-slate-300 hover:text-white font-medium transition-colors cursor-pointer"
           >
             Passer le tutoriel
           </button>
 
           <button
+            type="button"
             onClick={goNext}
-            className="flex items-center gap-1.5 px-3 sm:px-5 py-2.5 rounded-xl font-['Cinzel'] font-bold text-sm transition-all cursor-pointer active:scale-95 shadow-lg"
+            className="inline-flex min-h-11 items-center justify-center gap-1.5 px-3 sm:px-5 py-2.5 rounded-xl font-['Cinzel'] font-bold text-sm transition-all cursor-pointer active:scale-95 shadow-lg"
             style={{
               background: isLast
                 ? 'linear-gradient(to right, #f59e0b, #f97316)'
@@ -406,7 +418,7 @@ const SpellLine: React.FC<{ kbd: string; icon: React.ReactNode; name: string; de
     <div className="min-w-0 flex-1">
       <div className="flex items-center gap-2">
         <span className="text-xs font-['Cinzel'] font-bold text-slate-100">{name}</span>
-        <kbd className="text-[10px] bg-slate-800 border border-slate-600 text-slate-300 px-1.5 py-0.5 rounded font-mono">{kbd}</kbd>
+        <kbd className="keyboard-only text-[10px] bg-slate-800 border border-slate-600 text-slate-300 px-1.5 py-0.5 rounded font-mono">{kbd}</kbd>
       </div>
       <p className="text-[11px] text-slate-400 leading-snug mt-0.5">{desc}</p>
     </div>

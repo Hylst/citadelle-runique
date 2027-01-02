@@ -82,3 +82,52 @@ html, body, #root {
   height: 100%;
   margin: 0;
 }
+
+/* Consignes clavier masquees sur pointeur grossier */
+@media (pointer: coarse) {
+  .keyboard-only {
+    display: none !important;
+  }
+}
+
+/* Focus clavier visible */
+:where(button, a, input, select, [tabindex]):focus-visible {
+  outline: 2px solid #fcd34d;
+  outline-offset: 2px;
+}
+
+/* Infobulles reservees aux pointeurs fins */
+@media (hover: none), (pointer: coarse) {
+  .mouse-only {
+    display: none !important;
+  }
+}
+
+/* Petits ecrans en hauteur : chronologie remontee pour ne pas recouvrir les sorts */
+@media (max-height: 650px) {
+  .wave-timeline {
+    top: 0.75rem !important;
+  }
+}
+
+@media (max-height: 520px) {
+  .wave-timeline {
+    max-width: 17rem !important;
+    padding: 0.75rem !important;
+    gap: 0.5rem !important;
+  }
+  .wave-details,
+  .wave-status {
+    display: none !important;
+  }
+}
+
+/* Mouvement reduit : animations et transitions coupees */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

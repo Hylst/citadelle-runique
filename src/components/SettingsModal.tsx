@@ -33,7 +33,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-[60] bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-2 sm:p-4 md:p-6 animate-fade-in select-none">
-      <div className="relative w-full max-w-2xl max-h-[92vh] bg-slate-900 border-2 border-cyan-500/60 rounded-3xl p-6 sm:p-8 shadow-[0_0_60px_rgba(6,182,212,0.3)] text-slate-100 flex flex-col overflow-hidden">
+      <div role="dialog" aria-modal="true" aria-labelledby="settings-title" className="relative w-full max-w-2xl max-h-[92vh] bg-slate-900 border-2 border-cyan-500/60 rounded-3xl p-6 sm:p-8 shadow-[0_0_60px_rgba(6,182,212,0.3)] text-slate-100 flex flex-col overflow-hidden">
         
         {/* Header */}
         <div className="flex items-center justify-between border-b border-slate-800 pb-4 shrink-0">
@@ -42,7 +42,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
               <SettingsIcon className="w-7 h-7 animate-spin [animation-duration:8s]" />
             </div>
             <div>
-              <h2 className="font-['Cinzel'] font-black text-xl sm:text-2xl text-transparent bg-clip-text bg-gradient-to-r from-cyan-200 via-cyan-400 to-blue-400 tracking-wider">
+              <h2 id="settings-title" className="font-['Cinzel'] font-black text-xl sm:text-2xl text-transparent bg-clip-text bg-gradient-to-r from-cyan-200 via-cyan-400 to-blue-400 tracking-wider">
                 PARAMÈTRES TELLURIQUES
               </h2>
               <p className="text-xs text-slate-400 font-medium tracking-wide">
@@ -51,17 +51,19 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
             </div>
           </div>
           <button
+            type="button"
             onClick={() => {
               soundEngine.playClick();
               onClose();
             }}
-            className="p-3 bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white rounded-2xl transition-all cursor-pointer active:scale-95"
+            aria-label="Fermer les paramètres"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-slate-800 text-slate-400 transition-all hover:bg-slate-700 hover:text-white cursor-pointer active:scale-95"
           >
-            <X className="w-6 h-6" />
+            <X className="w-6 h-6" aria-hidden="true" />
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto mt-5 pr-2 flex flex-col gap-6">
+        <div className="flex-1 overflow-y-auto mt-5 pr-2 flex flex-col gap-6" tabIndex={0} role="region" aria-label="Contenu des paramètres">
 
           {/* AUDIO SECTION */}
           <section className="flex flex-col gap-4">
@@ -112,7 +114,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                 );
               })}
             </div>
-            <p className="text-[10px] text-slate-500 italic flex items-center gap-1.5">
+            <p className="text-[10px] text-slate-400 italic flex items-center gap-1.5">
               <span>ℹ️</span> La difficulté s'applique au prochain royaume lancé.
             </p>
           </section>
@@ -177,7 +179,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
         </div>
 
         {/* Footer */}
-        <div className="mt-5 pt-4 border-t border-slate-800 text-center text-xs text-slate-500 font-mono flex items-center justify-center gap-2 shrink-0">
+        <div className="mt-5 pt-4 border-t border-slate-800 text-center text-xs text-slate-400 font-mono flex items-center justify-center gap-2 shrink-0">
           <VolumeX className="w-3.5 h-3.5 text-slate-600" />
           <span>Citadelle Runique • Créateur : Hylst - Geoffroy (avec l'aide d'une IA) • Graphismes générés par IA</span>
         </div>
@@ -200,9 +202,9 @@ const VolumeSlider: React.FC<{ icon: React.ReactNode; label: string; value: numb
         min={0}
         max={100}
         value={value}
+        aria-label={label}
         onChange={(e) => onChange(Number(e.target.value))}
-        className="w-full h-2 rounded-full appearance-none cursor-pointer bg-slate-800 accent-cyan-500"
-        style={{ background: `linear-gradient(to right, #06b6d4 ${value}%, #1e293b ${value}%)` }}
+        className="h-11 w-full cursor-pointer accent-cyan-500"
       />
     </div>
   </div>
@@ -214,17 +216,22 @@ const ToggleRow: React.FC<{ icon: React.ReactNode; label: string; description: s
       <div className="shrink-0">{icon}</div>
       <div className="flex flex-col">
         <span className="text-xs font-semibold text-slate-200">{label}</span>
-        <span className="text-[10px] text-slate-500">{description}</span>
+        <span className="text-[10px] text-slate-400">{description}</span>
       </div>
     </div>
     <button
+      type="button"
+      aria-label={label}
+      aria-pressed={value}
       onClick={() => {
         soundEngine.playClick();
         onChange(!value);
       }}
-      className={`relative w-12 h-6 rounded-full transition-colors cursor-pointer shrink-0 ${value ? 'bg-cyan-500' : 'bg-slate-700'}`}
+      className="relative flex h-11 w-14 shrink-0 items-center justify-center cursor-pointer"
     >
-      <div className={`absolute top-0.5 w-5 h-5 bg-white rounded-full shadow-md transition-transform ${value ? 'translate-x-6' : 'translate-x-0.5'}`} />
+      <span className={`relative block h-6 w-12 rounded-full transition-colors ${value ? 'bg-cyan-500' : 'bg-slate-700'}`}>
+        <span className={`absolute top-0.5 h-5 w-5 rounded-full bg-white shadow-md transition-transform ${value ? 'translate-x-6' : 'translate-x-0.5'}`} />
+      </span>
     </button>
   </div>
 );

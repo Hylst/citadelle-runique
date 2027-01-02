@@ -47,9 +47,9 @@ export const ActiveSpells: React.FC<ActiveSpellsProps> = ({
     <>
       {/* If a targeting spell is active, show instructions */}
       {selectedSpellId === 'meteor' && (
-        <div className="absolute top-20 left-1/2 -translate-x-1/2 z-40 bg-orange-950/90 border-2 border-orange-500/80 rounded-2xl px-6 py-3 shadow-[0_0_30px_rgba(249,115,22,0.5)] flex items-center gap-3 animate-bounce">
+        <div className="absolute top-20 left-1/2 z-40 flex w-[calc(100%-1rem)] max-w-2xl -translate-x-1/2 flex-wrap items-center justify-center gap-2 rounded-2xl border-2 border-orange-500/80 bg-orange-950/90 px-3 py-2 shadow-[0_0_30px_rgba(249,115,22,0.5)] sm:gap-3 sm:px-6 sm:py-3">
           <Flame className="w-6 h-6 text-orange-400 animate-pulse" />
-          <div className="text-center">
+          <div className="min-w-0 text-center">
             <p className="font-['Cinzel'] font-bold text-orange-200 text-sm sm:text-base">
               INCANTATION DE MÉTÉORE ACTIVE
             </p>
@@ -59,7 +59,7 @@ export const ActiveSpells: React.FC<ActiveSpellsProps> = ({
           </div>
           <button
             onClick={onCancelSpell}
-            className="ml-2 px-3 py-1 bg-slate-900 hover:bg-slate-800 text-slate-300 rounded-xl text-xs font-semibold cursor-pointer border border-slate-700"
+            className="inline-flex min-h-11 items-center justify-center rounded-xl border border-slate-700 bg-slate-900 px-3 py-1 text-xs font-semibold text-slate-300 hover:bg-slate-800 cursor-pointer"
           >
             Annuler
           </button>
@@ -178,7 +178,7 @@ const SpellButton: React.FC<SpellButtonProps> = ({
       </div>
 
       {/* Keyboard Shortcut badge */}
-      <span className="absolute top-1 left-1 px-1.5 py-0.5 bg-slate-950/80 border border-slate-800 rounded font-mono text-[9px] font-bold text-slate-400 group-hover:text-white">
+      <span className="keyboard-only absolute top-1 left-1 px-1.5 py-0.5 bg-slate-950/80 border border-slate-800 rounded font-mono text-[9px] font-bold text-slate-400 group-hover:text-white">
         {shortcut}
       </span>
 

@@ -1,5 +1,6 @@
 // Enhanced Web Audio Synthesizer & Procedural Ambient Fantasy Soundtrack
 import { GameSettings, DEFAULT_SETTINGS } from '../types';
+import { parseSettings, SETTINGS_STORAGE_KEY } from './progress';
 
 class SoundEngine {
   private ctx: AudioContext | null = null;
@@ -25,10 +26,7 @@ class SoundEngine {
   public loadSettings(): GameSettings {
     if (typeof window !== 'undefined') {
       try {
-        const saved = localStorage.getItem('citadelle_runique_settings_v1');
-        if (saved) {
-          this.settings = { ...DEFAULT_SETTINGS, ...JSON.parse(saved) };
-        }
+        this.settings = parseSettings(localStorage.getItem(SETTINGS_STORAGE_KEY));
       } catch {}
     }
     return this.settings;
@@ -42,7 +40,7 @@ class SoundEngine {
     this.settings = next;
     if (typeof window !== 'undefined') {
       try {
-        localStorage.setItem('citadelle_runique_settings_v1', JSON.stringify(next));
+        localStorage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify(next));
       } catch {}
     }
     this.applyVolumes();

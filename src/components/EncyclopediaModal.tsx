@@ -15,7 +15,7 @@ export const EncyclopediaModal: React.FC<EncyclopediaModalProps> = ({ isOpen, on
 
   return (
     <div className="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-2 sm:p-4 md:p-6 animate-fade-in select-none">
-      <div className="relative w-full max-w-4xl max-h-[92vh] bg-slate-900 border-2 border-amber-500/60 rounded-3xl p-6 sm:p-8 shadow-[0_0_60px_rgba(245,158,11,0.3)] text-slate-100 flex flex-col overflow-hidden">
+      <div role="dialog" aria-modal="true" aria-labelledby="encyclopedia-title" className="relative w-full max-w-4xl max-h-[92vh] bg-slate-900 border-2 border-amber-500/60 rounded-3xl p-6 sm:p-8 shadow-[0_0_60px_rgba(245,158,11,0.3)] text-slate-100 flex flex-col overflow-hidden">
         
         {/* Header */}
         <div className="flex items-center justify-between border-b border-slate-800 pb-4 shrink-0">
@@ -24,7 +24,7 @@ export const EncyclopediaModal: React.FC<EncyclopediaModalProps> = ({ isOpen, on
               <BookOpen className="w-7 h-7 animate-pulse" />
             </div>
             <div>
-              <h2 className="font-['Cinzel'] font-black text-xl sm:text-2xl text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-amber-400 to-amber-500 tracking-wider">
+              <h2 id="encyclopedia-title" className="font-['Cinzel'] font-black text-xl sm:text-2xl text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-amber-400 to-amber-500 tracking-wider">
                 CODEX MAGICA : ARCHIVES TELLURIQUES
               </h2>
               <p className="text-xs text-slate-400 font-medium tracking-wide flex items-center gap-2">
@@ -37,31 +37,35 @@ export const EncyclopediaModal: React.FC<EncyclopediaModalProps> = ({ isOpen, on
           <div className="flex items-center gap-2 shrink-0">
             {onReplayTutorial && (
               <button
+                type="button"
                 onClick={() => {
                   soundEngine.playClick();
                   onReplayTutorial();
                 }}
-                className="flex items-center gap-1.5 px-3 py-2 sm:py-3 bg-amber-500/15 hover:bg-amber-500/30 border border-amber-500/40 text-amber-300 hover:text-amber-200 rounded-xl sm:rounded-2xl transition-all cursor-pointer active:scale-95 text-xs sm:text-sm font-semibold"
+                aria-label="Rejouer le tutoriel de bienvenue"
+                className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 px-3 py-2 sm:py-3 bg-amber-500/15 hover:bg-amber-500/30 border border-amber-500/40 text-amber-300 hover:text-amber-200 rounded-xl sm:rounded-2xl transition-all cursor-pointer active:scale-95 text-xs sm:text-sm font-semibold"
                 title="Rejouer le tutoriel de bienvenue"
               >
-                <GraduationCap className="w-4 h-4 sm:w-5 sm:h-5" />
+                <GraduationCap className="w-4 h-4 sm:w-5 sm:h-5" aria-hidden="true" />
                 <span className="hidden sm:inline">Tutoriel</span>
               </button>
             )}
             <button
+              type="button"
               onClick={() => {
                 soundEngine.playClick();
                 onClose();
               }}
-              className="p-2.5 sm:p-3 bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white rounded-xl sm:rounded-2xl transition-all cursor-pointer active:scale-95"
+              aria-label="Fermer l'encyclopédie"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-slate-800 text-slate-400 transition-all hover:bg-slate-700 hover:text-white sm:h-12 sm:w-12 sm:rounded-2xl cursor-pointer active:scale-95"
             >
-              <X className="w-5 h-5 sm:w-6 sm:h-6" />
+              <X className="w-5 h-5 sm:w-6 sm:h-6" aria-hidden="true" />
             </button>
           </div>
         </div>
 
         {/* Tabs */}
-        <div className="flex items-center gap-2.5 mt-5 border-b border-slate-800 pb-3 shrink-0 overflow-x-auto pr-2">
+        <div className="flex flex-wrap items-center gap-2.5 mt-5 border-b border-slate-800 pb-3 shrink-0">
           <TabButton
             active={activeTab === 'towers'}
             onClick={() => setActiveTab('towers')}
@@ -89,7 +93,7 @@ export const EncyclopediaModal: React.FC<EncyclopediaModalProps> = ({ isOpen, on
         </div>
 
         {/* Content Area */}
-        <div className="flex-1 overflow-y-auto mt-6 pr-2 flex flex-col gap-5 text-sm leading-relaxed">
+        <div className="flex-1 overflow-y-auto mt-6 pr-2 flex flex-col gap-5 text-sm leading-relaxed" tabIndex={0} role="region" aria-label="Contenu de l'encyclopédie">
           
           {activeTab === 'towers' && (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -255,7 +259,7 @@ export const EncyclopediaModal: React.FC<EncyclopediaModalProps> = ({ isOpen, on
         </div>
 
         {/* Footer */}
-        <div className="mt-6 pt-4 border-t border-slate-800 text-center text-xs text-slate-500 font-mono flex items-center justify-center gap-2">
+        <div className="mt-6 pt-4 border-t border-slate-800 text-center text-xs text-slate-400 font-mono flex items-center justify-center gap-2">
           <Sparkles className="w-3.5 h-3.5 text-amber-400" />
           <span>Citadelle Runique • Créateur : Hylst - Geoffroy (avec l&apos;aide d&apos;une IA) • Graphismes générés par IA</span>
         </div>
@@ -267,11 +271,12 @@ export const EncyclopediaModal: React.FC<EncyclopediaModalProps> = ({ isOpen, on
 
 const TabButton: React.FC<{ active: boolean; onClick: () => void; label: string; icon: React.ReactNode }> = ({ active, onClick, label, icon }) => (
   <button
+    type="button"
     onClick={() => {
       soundEngine.playClick();
       onClick();
     }}
-    className={`flex items-center gap-2 px-4 py-3 rounded-2xl font-['Cinzel'] font-bold text-xs sm:text-sm transition-all whitespace-nowrap cursor-pointer ${
+    className={`inline-flex min-h-11 items-center justify-center gap-2 px-4 py-3 rounded-2xl font-['Cinzel'] font-bold text-xs sm:text-sm transition-all whitespace-nowrap cursor-pointer ${
       active 
         ? 'bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 shadow-[0_0_20px_rgba(245,158,11,0.5)] scale-105' 
         : 'bg-slate-800 hover:bg-slate-750 text-slate-300 hover:text-white'
@@ -289,7 +294,7 @@ const Card: React.FC<{ title: string; subtitle: string; icon: React.ReactNode; c
         {icon}
       </div>
       <div>
-        <h4 className="font-['Cinzel'] font-black text-base sm:text-lg text-slate-100">{title}</h4>
+        <h3 className="font-['Cinzel'] font-black text-base sm:text-lg text-slate-100">{title}</h3>
         <span className="text-xs font-mono text-amber-400 font-semibold">{subtitle}</span>
       </div>
     </div>
@@ -303,7 +308,7 @@ const EnemyCard: React.FC<{ name: string; shape: string; speed: string; hp: stri
   <div className="bg-slate-950 p-5 rounded-3xl border-2 border-slate-800/90 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
     <div className="flex flex-col gap-1 max-w-xl">
       <div className="flex items-center gap-2">
-        <h4 className="font-['Cinzel'] font-bold text-base sm:text-lg text-slate-100">{name}</h4>
+        <h3 className="font-['Cinzel'] font-bold text-base sm:text-lg text-slate-100">{name}</h3>
         <span className={`text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-md border ${badgeColor}`}>
           {shape}
         </span>

@@ -14,16 +14,14 @@ import { GameOverModal } from './components/GameOverModal';
 import { SettingsModal } from './components/SettingsModal';
 import { CanvasArena } from './components/CanvasArena';
 import { OnboardingModal } from './components/OnboardingModal';
-
-const LOCAL_STORAGE_KEY = 'citadelle_runique_progress_v1';
+import { PROGRESS_STORAGE_KEY, parseProgress, recordLevelVictory, serializeProgress } from './utils/progress';
 
 export default function App() {
   // --- PERSISTENT STATE ---
   const [persistentProgress, setPersistentProgress] = useState<PersistentProgress>(() => {
     if (typeof window !== 'undefined') {
       try {
-        const saved = localStorage.getItem(LOCAL_STORAGE_KEY);
-        if (saved) return JSON.parse(saved);
+        return parseProgress(localStorage.getItem(PROGRESS_STORAGE_KEY));
       } catch {}
     }
     return {
@@ -36,7 +34,7 @@ export default function App() {
     setPersistentProgress(nextProg);
     if (typeof window !== 'undefined') {
       try {
-        localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(nextProg));
+        localStorage.setItem(PROGRESS_STORAGE_KEY, serializeProgress(nextProg));
       } catch {}
     }
   }, []);
@@ -472,20 +470,13 @@ export default function App() {
         // Update persistent level progress & unlock next
         const nextLvlIndex = KINGDOM_LEVELS.findIndex(l => l.id === currentLevelId) + 1;
         const nextLvl = KINGDOM_LEVELS[nextLvlIndex];
-        
-        saveProgress({
-          ...persistentProgress,
-          unlockedLevels: nextLvl && !persistentProgress.unlockedLevels.includes(nextLvl.id)
-            ? [...persistentProgress.unlockedLevels, nextLvl.id]
-            : persistentProgress.unlockedLevels,
-          completedLevels: {
-            ...persistentProgress.completedLevels,
-            [currentLevelId]: {
-              stars: Math.max(persistentProgress.completedLevels[currentLevelId]?.stars || 0, starsAchieved),
-              highScore: gameStatsRef.current.goldEarned
-            }
-          }
-        });
+        saveProgress(recordLevelVictory(
+          persistentProgress,
+          currentLevelId,
+          starsAchieved,
+          gameStatsRef.current.goldEarned,
+          nextLvl?.id
+        ));
 
         setIsGameOverOpen(true);
       } else {
@@ -655,7 +646,7 @@ export default function App() {
   const selectedTower = selectedCoord ? towers.get(`tower_${getHexKey(selectedCoord.q, selectedCoord.r)}`) || null : null;
 
   return (
-    <main className="flex flex-col w-screen h-screen overflow-hidden overscroll-none font-['Outfit',sans-serif] select-none bg-slate-950">
+    <main className="flex flex-col w-full h-[100dvh] overflow-hidden overscroll-none font-['Outfit',sans-serif] select-none bg-slate-950">
       
       {/* Top Navbar */}
         <Navbar
@@ -684,7 +675,7 @@ export default function App() {
         />
 
       {/* Battle Canvas Arena */}
-      <main className="relative flex-1 w-full h-full overflow-hidden bg-slate-950">
+      <section aria-label="Arène de bataille" className="relative flex-1 w-full min-h-0 overflow-hidden bg-slate-950">
         
         <CanvasArena
           level={currentLevel}
@@ -747,7 +738,7 @@ export default function App() {
           wouldBlockPath={selectedCoord ? checkWouldBlockPath(selectedCoord) : false}
         />
 
-      </main>
+      </section>
 
       {/* Onboarding Modal (first launch) */}
       <OnboardingModal

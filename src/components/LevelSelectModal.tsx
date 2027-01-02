@@ -43,7 +43,7 @@ export const LevelSelectModal: React.FC<LevelSelectModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-2 sm:p-4 md:p-6 animate-fade-in select-none">
-      <div className="relative w-full max-w-7xl max-h-[95vh] bg-slate-900 border-2 border-purple-500/60 rounded-2xl sm:rounded-3xl shadow-[0_0_60px_rgba(168,85,247,0.3)] text-slate-100 flex flex-col overflow-hidden">
+      <div role="dialog" aria-modal="true" aria-labelledby="level-select-title" className="relative w-full max-w-7xl max-h-[95vh] bg-slate-900 border-2 border-purple-500/60 rounded-2xl sm:rounded-3xl shadow-[0_0_60px_rgba(168,85,247,0.3)] text-slate-100 flex flex-col overflow-hidden">
 
         {/* Decorative ambient background glows */}
         <div className="absolute top-0 right-0 w-72 h-72 bg-purple-600/10 rounded-full blur-3xl pointer-events-none" />
@@ -56,7 +56,7 @@ export const LevelSelectModal: React.FC<LevelSelectModalProps> = ({
               <Map className="w-5 h-5 sm:w-7 sm:h-7 animate-pulse" />
             </div>
             <div className="min-w-0">
-              <h2 className="font-['Cinzel'] font-black text-base sm:text-xl md:text-2xl text-transparent bg-clip-text bg-gradient-to-r from-purple-200 via-purple-400 to-indigo-400 tracking-wider leading-tight">
+              <h2 id="level-select-title" className="font-['Cinzel'] font-black text-base sm:text-xl md:text-2xl text-transparent bg-clip-text bg-gradient-to-r from-purple-200 via-purple-400 to-indigo-400 tracking-wider leading-tight">
                 ROYAUMES TELLURIQUES
               </h2>
               <div className="flex flex-wrap items-center gap-x-2 sm:gap-x-3 gap-y-0.5 mt-1">
@@ -74,18 +74,20 @@ export const LevelSelectModal: React.FC<LevelSelectModalProps> = ({
             </div>
           </div>
           <button
+            type="button"
             onClick={() => {
               soundEngine.playClick();
               onClose();
             }}
-            className="p-2 sm:p-3 bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white rounded-xl sm:rounded-2xl transition-all cursor-pointer active:scale-95 shrink-0"
+            aria-label="Fermer la sélection des royaumes"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-slate-800 text-slate-400 transition-all hover:bg-slate-700 hover:text-white sm:h-12 sm:w-12 sm:rounded-2xl cursor-pointer active:scale-95"
           >
-            <X className="w-5 h-5 sm:w-6 sm:h-6" />
+            <X className="w-5 h-5 sm:w-6 sm:h-6" aria-hidden="true" />
           </button>
         </div>
 
         {/* Level Cards Grid (scrollable) */}
-        <div className="flex-1 overflow-y-auto px-3 sm:px-6 md:px-8 py-4 sm:py-5">
+        <div className="flex-1 overflow-y-auto px-3 sm:px-6 md:px-8 py-4 sm:py-5" tabIndex={0} role="region" aria-label="Liste des royaumes">
           <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-3 sm:gap-4 content-start">
             {levels.map((lvl) => {
               const isUnlocked = lvl.unlockedByDefault || progress.unlockedLevels.includes(lvl.id);

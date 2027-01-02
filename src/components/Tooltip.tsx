@@ -37,12 +37,12 @@ export const Tooltip: React.FC<TooltipProps> = ({
       {children}
       
       {visible && (
-        <div className={`absolute z-50 pointer-events-none animate-fade-in ${positionClasses[position]}`}>
+        <div className={`mouse-only absolute z-50 pointer-events-none animate-fade-in ${positionClasses[position]}`}>
           <div className="w-72 sm:w-80 bg-slate-900 border-2 border-slate-700 rounded-2xl p-4 shadow-2xl text-slate-100 flex flex-col gap-2">
             
-            <h4 className="font-['Cinzel'] font-black text-base text-amber-400 tracking-wider leading-tight">
+            <h3 className="font-['Cinzel'] font-black text-base text-amber-400 tracking-wider leading-tight">
               {title}
-            </h4>
+            </h3>
             
             <p className="text-xs text-slate-300 leading-relaxed border-b border-slate-800 pb-2">
               {description}
@@ -52,7 +52,7 @@ export const Tooltip: React.FC<TooltipProps> = ({
               <div className="grid grid-cols-2 gap-2 mt-1">
                 {stats.map((stat, idx) => (
                   <div key={idx} className="flex flex-col bg-slate-950/80 p-1.5 rounded-lg border border-slate-800 text-center">
-                    <span className="text-[9px] text-slate-500 font-mono uppercase tracking-wider">{stat.label}</span>
+                    <span className="text-[9px] text-slate-400 font-mono uppercase tracking-wider">{stat.label}</span>
                     <span className="text-[11px] font-bold text-slate-200 flex items-center justify-center gap-1">
                       {stat.icon}
                       {stat.value}
@@ -63,7 +63,7 @@ export const Tooltip: React.FC<TooltipProps> = ({
             )}
 
             {lore && (
-              <p className="text-[10px] italic text-slate-500 mt-1 leading-snug bg-slate-950/50 p-2 rounded-lg border-l-2 border-amber-500/30">
+              <p className="text-[10px] italic text-slate-400 mt-1 leading-snug bg-slate-950/50 p-2 rounded-lg border-l-2 border-amber-500/30">
                 "{lore}"
               </p>
             )}
